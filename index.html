@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b7a4b">
+<meta name="description" content="احجز ملعب بادل أونلاين في أقل من دقيقة — اختار اليوم والميعاد والمدة.">
+<title>ملعب بادل | احجز ملعبك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #0b7a4b;
+    --green-dark: #064d2f;
+    --green-light: #19a463;
+    --lime: #c6f432;
+    --orange: #ff7a1a;
+    --orange-light: #ff9a3c;
+    --blue: #1d6fe8;
+    --bg: #f3f6f4;
+    --card: #ffffff;
+    --text: #14231b;
+    --muted: #6b7c72;
+    --border: #e1e8e3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef4f0, var(--bg) 280px);
+    color: var(--text);
+    padding-bottom: 130px;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  i { font-style: normal; }
+
+  .hero {
+    background: linear-gradient(135deg, var(--green-dark), var(--green) 55%, var(--green-light));
+    color: #fff;
+    padding: 30px 18px 78px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+  .hero::before { width: 280px; height: 280px; background: rgba(198,244,50,.16); top: -90px; left: -70px; }
+  .hero::after { width: 200px; height: 200px; background: rgba(255,122,26,.22); bottom: -80px; right: -50px; }
+  .hero-inner { max-width: 560px; margin: 0 auto; position: relative; z-index: 1; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--lime); color: var(--green-dark);
+    font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 999px;
+  }
+  .hero h1 { font-size: 34px; margin: 14px 0 8px; font-weight: 800; line-height: 1.25; }
+  .hero p { opacity: .92; font-size: 15px; max-width: 430px; line-height: 1.8; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+  .stat {
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 14px; padding: 10px 6px; text-align: center;
+  }
+  .stat b { display: block; font-size: 15px; color: var(--lime); }
+  .stat span { font-size: 11px; opacity: .9; }
+
+  .wrap { max-width: 560px; margin: -46px auto 0; padding: 0 14px; position: relative; z-index: 2; }
+  .card {
+    background: var(--card); border-radius: 20px; padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.07);
+    border: 1px solid rgba(0,0,0,.03);
+  }
+  .card h2 { font-size: 17px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  .step {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: #fff; width: 28px; height: 28px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; flex: none;
+    box-shadow: 0 4px 10px rgba(255,122,26,.35);
+  }
+
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .feat { text-align: center; padding: 12px 4px; border-radius: 14px; font-size: 11px; font-weight: 700; line-height: 1.6; }
+  .feat i { display: block; font-size: 22px; margin-bottom: 5px; }
+  .f1 { background: #e3f7ec; color: var(--green); }
+  .f2 { background: #fff0e0; color: var(--orange); }
+  .f3 { background: #e5eefe; color: var(--blue); }
+  .f4 { background: #f6fbd9; color: #6f8a00; }
+
+  .days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+  .days::-webkit-scrollbar { height: 5px; }
+  .days::-webkit-scrollbar-thumb { background: #cfe0d6; border-radius: 10px; }
+  .day {
+    min-width: 64px; flex: none; text-align: center;
+    padding: 9px 6px; border-radius: 14px;
+    border: 2px solid var(--border); background: #fff; color: var(--text);
+    transition: .15s;
+  }
+  .day small { display: block; color: var(--muted); font-size: 11px; font-weight: 600; }
+  .day b { font-size: 19px; font-weight: 800; display: block; line-height: 1.25; }
+  .day:hover { border-color: #b9d8c6; }
+  .day.active {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    border-color: transparent; color: #fff;
+    box-shadow: 0 6px 14px rgba(11,122,75,.3);
+  }
+  .day.active small { color: var(--lime); }
+
+  .durs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .dur {
+    padding: 12px 4px; text-align: center; border-radius: 12px;
+    border: 2px solid var(--border); background: #fff; color: var(--text);
+    font-weight: 700; font-size: 13px; transition: .15s;
+  }
+  .dur:hover { border-color: #ffc79b; }
+  .dur.active {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    border-color: transparent; color: #fff;
+    box-shadow: 0 6px 14px rgba(255,122,26,.32);
+  }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+  .l-free i { background: #fff; border: 2px solid var(--green); }
+  .l-sel i { background: var(--green); }
+  .l-taken i { background: #e6e6e6; }
+  .l-night i { background: #e5eefe; border: 2px solid var(--blue); }
+
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .slot {
+    padding: 11px 2px; text-align: center;
+    border: 2px solid var(--green); border-radius: 12px;
+    background: #fff; color: var(--green);
+    font-size: 12px; font-weight: 700;
+    transition: .15s; white-space: nowrap; position: relative;
+  }
+  .slot:hover:not(:disabled) { background: #f0fbf5; transform: translateY(-1px); }
+  .slot.night { border-color: var(--blue); color: var(--blue); }
+  .slot.night:hover:not(:disabled) { background: #f0f6ff; }
+  .slot.selected {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color: #fff; border-color: transparent;
+    transform: scale(1.05); z-index: 1;
+    box-shadow: 0 6px 14px rgba(11,122,75,.35);
+  }
+  .slot.taken {
+    background: #efefef; border-color: #efefef; color: #a9a9a9;
+    cursor: not-allowed; text-decoration: line-through;
+  }
+
+  label { display: block; margin: 14px 0 6px; font-weight: 700; font-size: 13.5px; }
+  input {
+    width: 100%; padding: 13px 14px; border: 2px solid var(--border);
+    border-radius: 12px; font-size: 15px; font-family: inherit;
+    background: #fff; color: var(--text); transition: .15s;
+  }
+  input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(11,122,75,.1); }
+  input::placeholder { color: #a3b0a8; }
+
+  .summary {
+    background: linear-gradient(135deg, #fff7ec, #fff);
+    border: 2px dashed var(--orange); border-radius: 14px;
+    padding: 12px 14px; margin-top: 14px; display: none;
+  }
+  .summary .row { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 4px 0; }
+  .summary .row span:first-child { color: var(--muted); }
+  .summary .total {
+    font-size: 17px; font-weight: 800; color: var(--green-dark);
+    border-top: 1px solid #f1d9bd; margin-top: 6px; padding-top: 10px;
+  }
+
+  .btn {
+    width: 100%; margin-top: 16px; padding: 15px; border: 0; border-radius: 14px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: #fff; font-size: 17px; font-weight: 800;
+    box-shadow: 0 8px 18px rgba(255,122,26,.35); transition: .15s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(255,122,26,.42); }
+  .btn:active { transform: translateY(0); }
+  .msg { margin-top: 12px; color: #c62828; font-size: 13.5px; font-weight: 600; min-height: 18px; }
+
+  .pay {
+    display: none;
+    background: linear-gradient(135deg, #e60000, #a80000);
+    color: #fff; border-radius: 20px; padding: 18px; margin-bottom: 14px;
+    line-height: 1.8; box-shadow: 0 10px 24px rgba(200,0,0,.25);
+  }
+  .pay-head { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+  .pay-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; opacity: .95; padding: 2px 0; }
+  .pay-total {
+    background: rgba(255,255,255,.15); border-radius: 10px;
+    padding: 8px 12px; margin: 10px 0; font-size: 16px; font-weight: 800; text-align: center;
+  }
+  .pay-note { font-size: 13px; opacity: .9; margin-top: 4px; }
+  .pay .num {
+    background: #fff; color: #b30000; font-size: 22px; font-weight: 800;
+    text-align: center; border-radius: 12px; padding: 9px; margin: 8px 0;
+    letter-spacing: 2px;
+  }
+  .pay-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .pay-actions button {
+    flex: 1; min-width: 130px; background: #fff; color: #b30000;
+    border: 0; border-radius: 10px; padding: 11px 12px;
+    font-weight: 800; font-size: 13.5px;
+  }
+  .pay-actions button.wa { background: #25d366; color: #fff; }
+  .pay-hint { font-size: 12px; opacity: .85; margin-top: 10px; }
+
+  .mine {
+    border-right: 5px solid var(--blue); background: #f6f9ff;
+    border-radius: 12px; padding: 11px 13px; margin-bottom: 9px;
+    font-size: 13.5px; display: flex; justify-content: space-between;
+    align-items: center; gap: 10px;
+  }
+  .mine.past { border-right-color: #b9c3bd; background: #f7f8f7; opacity: .85; }
+  .mine-info { flex: 1; min-width: 0; }
+  .mine-line { line-height: 1.8; }
+  .mine-line .tag {
+    background: #e5eefe; color: var(--blue); font-size: 11px; font-weight: 700;
+    border-radius: 6px; padding: 1px 6px; margin-right: 4px;
+  }
+  .mine.past .tag { background: #ececec; color: #888; }
+  .mine small { color: var(--muted); font-size: 12px; }
+  .mine .cancel {
+    background: #fde7e7; color: #c62828; border: 0; border-radius: 9px;
+    padding: 8px 12px; font-size: 12.5px; font-weight: 700; flex: none;
+  }
+  .empty { color: var(--muted); font-size: 13.5px; text-align: center; padding: 10px; }
+
+  .footer {
+    max-width: 560px; margin: 0 auto; padding: 26px 14px 10px;
+    text-align: center; color: var(--muted); font-size: 13px; line-height: 2;
+  }
+  .footer .foot-title { font-weight: 800; color: var(--green-dark); font-size: 16px; margin-bottom: 4px; }
+  .link-btn {
+    background: none; border: 0; color: var(--blue); font-weight: 700;
+    font-size: 13px; text-decoration: underline; margin-top: 6px;
+  }
+
+  #toasts {
+    position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+    z-index: 300; display: flex; flex-direction: column; gap: 8px;
+    align-items: center; pointer-events: none; width: max-content; max-width: 92vw;
+  }
+  .toast {
+    background: #14231b; color: #fff; padding: 11px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 700; box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    animation: toastIn .25s ease;
+  }
+  .toast.success { background: var(--green-dark); }
+  .toast.error { background: #c62828; }
+  .toast.out { opacity: 0; transform: translateY(8px); transition: .3s; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .sticky {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; display: none;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border); padding: 10px 14px;
+    box-shadow: 0 -6px 20px rgba(0,0,0,.08);
+  }
+  .sticky-inner { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sticky-info b { display: block; font-size: 15px; color: var(--green-dark); }
+  .sticky-info span { font-size: 12px; color: var(--muted); }
+  .sticky button {
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: #fff; border: 0; border-radius: 12px; padding: 12px 22px;
+    font-weight: 800; font-size: 14.5px;
+    box-shadow: 0 6px 14px rgba(255,122,26,.3);
+  }
+
+  .wa-float {
+    position: fixed; bottom: 88px; left: 14px; z-index: 55;
+    width: 54px; height: 54px; border-radius: 50%;
+    background: #25d366; color: #fff; font-size: 26px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(37,211,102,.45); text-decoration: none;
+  }
+
+  .modal {
+    position: fixed; inset: 0; background: rgba(10,20,15,.55);
+    z-index: 400; display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 20px; width: 100%; max-width: 520px;
+    max-height: 86vh; overflow: auto; padding: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.3);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-head h3 { font-size: 17px; font-weight: 800; }
+  .modal-close {
+    background: #f1f4f2; border: 0; width: 34px; height: 34px; border-radius: 50%;
+    font-size: 16px; color: #44534b;
+  }
+  .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .admin-stat { background: #f6f8f7; border-radius: 12px; padding: 10px 6px; text-align: center; }
+  .admin-stat b { display: block; font-size: 18px; color: var(--green-dark); }
+  .admin-stat span { font-size: 11px; color: var(--muted); }
+  .admin-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 9px 10px; border-radius: 10px; background: #f8faf9;
+    margin-bottom: 6px; font-size: 13px; line-height: 1.8;
+  }
+  .admin-item small { color: var(--muted); }
+  .admin-item button {
+    background: #fde7e7; color: #c62828; border: 0; border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; font-weight: 700; flex: none;
+  }
+  .admin-clear {
+    width: 100%; margin-top: 10px; background: #fde7e7; color: #c62828;
+    border: 0; border-radius: 10px; padding: 11px; font-weight: 800; font-size: 13.5px;
+  }
+
+  @media (max-width: 380px) {
+    .slots { grid-template-columns: repeat(3, 1fr); }
+    .hero h1 { font-size: 29px; }
+    .features { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge">🎾 احجز في أقل من دقيقة</span>
+    <h1>ملعب بادل</h1>
+    <p>اختار يومك وميعادك واحجز ملعبك بسهولة، من غير مكالمات ولا انتظار.</p>
+    <div class="stats">
+      <div class="stat"><b>300 ج</b><span>سعر الساعة</span></div>
+      <div class="stat"><b>3 م - 2 ص</b><span>مواعيد العمل</span></div>
+      <div class="stat"><b>14 يوم</b><span>حجز مقدم</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="card">
+    <div class="features">
+      <div class="feat f1"><i>🏟️</i>أرضية احترافية</div>
+      <div class="feat f2"><i>💡</i>إضاءة ليلية</div>
+      <div class="feat f3"><i>🚿</i>غرف تبديل</div>
+      <div class="feat f4"><i>🅿️</i>موقف سيارات</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">1</span> اختار اليوم</h2>
+    <div class="days" id="days"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span> اختار المدة</h2>
+    <div class="durs" id="durs">
+      <button type="button" class="dur" data-d="0.5">نص ساعة</button>
+      <button type="button" class="dur active" data-d="1">ساعة</button>
+      <button type="button" class="dur" data-d="2">ساعتين</button>
+      <button type="button" class="dur" data-d="3">3 ساعات</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">3</span> اختار الميعاد</h2>
+    <div class="legend">
+      <span class="l-free"><i></i>فاضي</span>
+      <span class="l-sel"><i></i>اخترته</span>
+      <span class="l-taken"><i></i>محجوز</span>
+      <span class="l-night"><i></i>إضاءة ليلية</span>
+    </div>
+    <div class="slots" id="slots"></div>
+  </div>
+
+  <div class="card" id="detailsCard">
+    <h2><span class="step">4</span> بياناتك</h2>
+    <label for="name">الاسم</label>
+    <input type="text" id="name" placeholder="اسمك" maxlength="40" autocomplete="name">
+    <label for="phone">رقم التليفون</label>
+    <input type="tel" id="phone" placeholder="01xxxxxxxxx" inputmode="tel" maxlength="11" autocomplete="tel">
+
+    <div class="summary" id="summary"></div>
+    <button type="button" class="btn" id="book">تأكيد الحجز</button>
+    <div class="msg" id="msg" role="alert"></div>
+  </div>
+
+  <div class="pay" id="pay"></div>
+
+  <div class="card">
+    <h2>📋 حجوزاتي</h2>
+    <div id="mine"></div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-title">🎾 ملعب بادل</div>
+  <div>العنوان: شارع النادي — وسط البلد</div>
+  <div>تليفون: <span id="clubPhone" dir="ltr"></span></div>
+  <div>يوميًا من 3 م لـ 2 ص</div>
+  <button type="button" class="link-btn" id="adminBtn">لوحة الإدارة</button>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="تواصل واتساب">💬</a>
+
+<div class="sticky" id="sticky">
+  <div class="sticky-inner">
+    <div class="sticky-info">
+      <b id="stickyTotal"></b>
+      <span id="stickyDetail"></span>
+    </div>
+    <button type="button" id="stickyGo">كمّل الحجز</button>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-label="لوحة الإدارة">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>🛠️ لوحة الإدارة</h3>
+      <button type="button" class="modal-close" id="adminClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="admin-stats" id="adminStats"></div>
+    <div id="adminList"></div>
+    <button type="button" class="admin-clear" id="adminClear">🧹 مسح كل الحجوزات</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   الإعدادات — عدّل من هنا
+============================================================ */
+const OPEN_HOUR     = 15;               // الملعب بيفتح 3 العصر
+const CLOSE_HOUR    = 26;               // بيقفل 2 بعد منتصف الليل (26 = 2 ص)
+const PRICE_PER_HOUR = 300;             // سعر الساعة بالجنيه
+const VODAFONE_CASH = '01030430859';    // رقم فودافون كاش
+const NIGHT_FROM    = 18;               // من الساعة دي الإضاءة الليلية
+const DAYS_AHEAD    = 14;               // كام يوم قدام
+const CLUB_PHONE    = '01030430859';    // رقم تليفون النادي
+const ADMIN_CODE    = '1234';           // كود لوحة الإدارة
+const STEP          = 0.5;              // أقل مدة
+/* ========================================================== */
+
+const DAY_NAMES = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+let state = { date: null, dur: 1, start: null };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+const load = () => { try { return JSON.parse(localStorage.getItem('bookings') || '[]'); } catch (e) { return []; } };
+const save = b => localStorage.setItem('bookings', JSON.stringify(b));
+const overlaps = (s1, e1, s2, e2) => s1 < e2 && s2 < e1;
+
+function fmt(h) {
+  const hh = Math.floor(h) % 24;
+  const mm = h % 1 ? '30' : '00';
+  const suffix = (hh >= 12) ? 'م' : 'ص';
+  const h12 = hh % 12 === 0 ? 12 : hh % 12;
+  return h12 + ':' + mm + ' ' + suffix;
+}
+function iso(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function formatDate(isoStr) {
+  if (!isoStr) return '';
+  const p = isoStr.split('-').map(Number);
+  const d = new Date(p[0], p[1] - 1, p[2]);
+  if (isNaN(d.getTime())) return isoStr;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((d - today) / 86400000);
+  let prefix = '';
+  if (diff === 0) prefix = 'النهارده، ';
+  else if (diff === 1) prefix = 'بكرة، ';
+  return prefix + DAY_NAMES[d.getDay()] + ' ' + p[2] + ' ' + MONTHS[p[1] - 1];
+}
+function durLabel(d) {
+  return d === 0.5 ? 'نص ساعة' : d === 1 ? 'ساعة' : d === 2 ? 'ساعتين' : d + ' ساعات';
+}
+function isPast(b) {
+  const p = b.date.split('-').map(Number);
+  const endMs = new Date(p[0], p[1] - 1, p[2], 0, 0).getTime() + b.end * 3600000;
+  return endMs < Date.now();
+}
+function waLink(text) {
+  const num = CLUB_PHONE.replace(/^0/, '20').replace(/\D/g, '');
+  return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text || '');
+}
+function toast(msg, type) {
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || 'success');
+  el.textContent = msg;
+  $('toasts').appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, 2600);
+}
+
+/* ===== الأيام ===== */
+function renderDays() {
+  const box = $('days');
+  box.innerHTML = '';
+  const today = new Date();
+  for (let i = 0; i < DAYS_AHEAD; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'day' + (i === 0 ? ' active' : '');
+    const label = i === 0 ? 'النهارده' : i === 1 ? 'بكرة' : DAY_NAMES[d.getDay()];
+    el.innerHTML = '<small>' + label + '</small><b>' + d.getDate() + '</b>';
+    el.setAttribute('aria-label', formatDate(iso(d)));
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.day').forEach(x => x.classList.remove('active'));
+      el.classList.add('active');
+      state.date = iso(d);
+      renderSlots();
+      toast('اخترت ' + formatDate(state.date));
+    });
+    box.appendChild(el);
+    if (i === 0) state.date = iso(d);
+  }
+}
+
+/* ===== المدة ===== */
+document.querySelectorAll('.dur').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.dur').forEach(x => x.classList.remove('active'));
+    el.classList.add('active');
+    state.dur = parseFloat(el.dataset.d);
+    renderSlots();
+  });
+});
+
+/* ===== المواعيد ===== */
+function renderSlots() {
+  state.start = null;
+  updateSummary();
+  updateSticky();
+
+  const box = $('slots');
+  box.innerHTML = '';
+
+  if (!state.date) { state.date = iso(new Date()); }
+
+  const dayBookings = load().filter(b => b.date === state.date);
+  const now = new Date();
+  const isToday = state.date === iso(now);
+  const nowH = now.getHours() + now.getMinutes() / 60;
+
+  const maxK = Math.round((CLOSE_HOUR - OPEN_HOUR - state.dur) / STEP);
+  for (let k = 0; k <= maxK; k++) {
+    const s = OPEN_HOUR + k * STEP;
+    const e = s + state.dur;
+    const past = isToday && s <= nowH;
+    const booked = dayBookings.some(b => overlaps(s, e, b.start, b.end));
+    const taken = past || booked;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slot' + (s >= NIGHT_FROM ? ' night' : '') + (taken ? ' taken' : '');
+    btn.textContent = fmt(s);
+    btn.title = fmt(s) + ' - ' + fmt(e) + (taken ? (past ? ' (الوقت فات)' : ' (محجوز)') : '');
+    if (taken) {
+      btn.disabled = true;
+    } else {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slot.selected').forEach(x => x.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.start = s;
+        $('msg').textContent = '';
+        updateSummary();
+        updateSticky();
+      });
+    }
+    box.appendChild(btn);
+  }
+
+  if (!box.children.length) {
+    box.innerHTML = '<div class="empty" style="grid-column:1/-1">مفيش مواعيد متاحة في اليوم ده، جرّب يوم تاني أو مدة أقل</div>';
+  }
+}
+
+/* ===== الملخص ===== */
+function updateSummary() {
+  const box = $('summary');
+  if (state.start === null) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  const end = state.start + state.dur;
+  const total = state.dur * PRICE_PER_HOUR;
+  box.style.display = 'block';
+  box.innerHTML =
+    '<div class="row"><span>اليوم</span><span>' + formatDate(state.date) + '</span></div>' +
+    '<div class="row"><span>الوقت</span><span>' + fmt(state.start) + ' - ' + fmt(end) + '</span></div>' +
+    '<div class="row"><span>المدة</span><span>' + durLabel(state.dur) + '</span></div>' +
+    '<div class="row total"><span>الإجمالي</span><span>' + total + ' جنيه</span></div>';
+}
+
+/* ===== الشريط السفلي ===== */
+function updateSticky() {
+  const bar = $('sticky');
+  if (state.start === null) { bar.style.display = 'none'; return; }
+  bar.style.display = 'block';
+  $('stickyTotal').textContent = (state.dur * PRICE_PER_HOUR) + ' جنيه';
+  $('stickyDetail').textContent = fmt(state.start) + ' • ' + durLabel(state.dur);
+}
+
+/* ===== الحجز ===== */
+$('book').addEventListener('click', () => {
+  const msg = $('msg');
+  msg.textContent = '';
+  const name = $('name').value.trim();
+  const phone = $('phone').value.trim();
+
+  if (state.start === null) {
+    msg.textContent = 'اختار الميعاد الأول من الخطوة 3';
+    $('slots').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  if (!name) { msg.textContent = 'اكتب اسمك'; $('name').focus(); return; }
+  if (!/^01[0125][0-9]{8}$/.test(phone)) {
+    msg.textContent = 'رقم التليفون مش صحيح (مثال: 01012345678)';
+    $('phone').focus();
+    return;
+  }
+
+  const all = load();
+  const clash = all.some(b => b.date === state.date && overlaps(state.start, state.start + state.dur, b.start, b.end));
+  if (clash) {
+    msg.textContent = 'الميعاد ده اتحجز للتو، اختار ميعاد تاني';
+    renderSlots();
+    return;
+  }
+
+  let ref;
+  do { ref = 'PD-' + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+  while (all.some(b => b.ref === ref));
+
+  const booking = {
+    id: Date.now(),
+    ref: ref,
+    date: state.date,
+    start: state.start,
+    end: state.start + state.dur,
+    dur: state.dur,
+    name: name,
+    phone: phone,
+    total: state.dur * PRICE_PER_HOUR,
+    createdAt: new Date().toISOString()
+  };
+
+  all.push(booking);
+  save(all);
+
+  showPayment(booking);
+  toast('تم الحجز بنجاح 🎉', 'success');
+  renderSlots();
+  renderMine();
+});
+
+/* ===== رسالة الدفع ===== */
+function showPayment(b) {
+  const pay = $('pay');
+  const dateTxt = formatDate(b.date);
+  const timeTxt = fmt(b.start) + ' - ' + fmt(b.end);
+  const durTxt = durLabel(b.end - b.start);
+
+  pay.innerHTML =
+    '<div class="pay-head">✅ تم الحجز بنجاح يا ' + esc(b.name) + '</div>' +
+    '<div class="pay-row"><span>رقم الحجز</span><b dir="ltr">' + esc(b.ref) + '</b></div>' +
+    '<div class="pay-row"><span>اليوم</span><b>' + dateTxt + '</b></div>' +
+    '<div class="pay-row"><span>الوقت</span><b>' + timeTxt + '</b></div>' +
+    '<div class="pay-row"><span>المدة</span><b>' + durTxt + '</b></div>' +
+    '<div class="pay-total">المبلغ المطلوب: ' + b.total + ' جنيه</div>' +
+    '<div class="pay-note">حوّل على فودافون كاش:</div>' +
+    '<div class="num" dir="ltr">' + VODAFONE_CASH + '</div>' +
+    '<div class="pay-actions">' +
+      '<button type="button" id="copyBtn">📋 نسخ رقم المحفظة</button>' +
+      '<button type="button" class="wa" id="waBtn">💬 إرسال تأكيد واتساب</button>' +
+    '</div>' +
+    '<div class="pay-hint">الحجز بيتأكد نهائيًا بعد إرسال إثبات التحويل على واتساب.</div>';
+
+  pay.style.display = 'block';
+
+  pay.querySelector('#copyBtn').addEventListener('click', () => {
+    const txt = VODAFONE_CASH;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt)
+        .then(() => toast('اتنسخ رقم المحفظة ✓'))
+        .catch(() => toast('مش قادر أنسخ، انسخه يدوي: ' + txt, 'error'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('اتنسخ رقم المحفظة ✓'); }
+      catch (e) { toast('انسخ الرقم يدوي: ' + txt, 'error'); }
+      ta.remove();
+    }
+  });
+
+  pay.querySelector('#waBtn').addEventListener('click', () => {
+    const text = '🎾 حجز ملعب بادل\n' +
+      'رقم الحجز: ' + b.ref + '\n' +
+      'اليوم: ' + dateTxt + '\n' +
+      'الوقت: ' + timeTxt + '\n' +
+      'المدة: ' + durTxt + '\n' +
+      'الاسم: ' + b.name + '\n' +
+      'التليفون: ' + b.phone + '\n' +
+      'المبلغ: ' + b.total + ' جنيه\n' +
+      'هبعت إثبات التحويل على فودافون كاش: ' + VODAFONE_CASH;
+    window.open(waLink(text), '_blank');
+  });
+
+  pay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* ===== حجوزاتي ===== */
+function renderMine() {
+  const box = $('mine');
+  const mine = load().slice().sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+  if (!mine.length) { box.innerHTML = '<div class="empty">مفيش حجوزات لسه</div>'; return; }
+
+  box.innerHTML = '';
+  mine.forEach(b => {
+    const past = isPast(b);
+    const el = document.createElement('div');
+    el.className = 'mine' + (past ? ' past' : '');
+    el.innerHTML =
+      '<div class="mine-info">' +
+        '<div class="mine-line"><span class="tag">' + (past ? 'خلص' : 'قادم') + '</span>' +
+          formatDate(b.date) + '</div>' +
+        '<div class="mine-line">' + fmt(b.start) + ' - ' + fmt(b.end) +
+          ' • ' + durLabel(b.end - b.start) + '</div>' +
+        '<small>' + esc(b.name) + ' • ' + esc(b.phone) +
+          (b.ref ? ' • <span dir="ltr">' + esc(b.ref) + '</span>' : '') + '</small>' +
+      '</div>';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cancel';
+    btn.textContent = 'إلغاء';
+    btn.addEventListener('click', () => {
+      if (!confirm('متأكد إنك عايز تلغي الحجز ده؟')) return;
+      save(load().filter(x => x.id !== b.id));
+      renderSlots();
+      renderMine();
+      toast('تم إلغاء الحجز');
+    });
+    el.appendChild(btn);
+    box.appendChild(el);
+  });
+}
+
+/* ===== الشريط السفلي: كمّل الحجز ===== */
+$('stickyGo').addEventListener('click', () => {
+  $('detailsCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => { if (!$('name').value.trim()) $('name').focus(); }, 400);
+});
+
+/* ===== واتساب العائم ===== */
+$('waFloat').href = waLink('مرحبًا، عايز أستفسر عن حجز ملعب بادل 🎾');
+$('clubPhone').textContent = CLUB_PHONE;
+
+/* ===== لوحة الإدارة ===== */
+$('adminBtn').addEventListener('click', () => {
+  const code = prompt('اكتب كود الإدارة:');
+  if (code === null) return;
+  if (code.trim() !== ADMIN_CODE) { toast('كود غلط', 'error'); return; }
+  openAdmin();
+});
+$('adminClose').addEventListener('click', () => $('adminModal').classList.remove('open'));
+$('adminModal').addEventListener('click', e => {
+  if (e.target === $('adminModal')) $('adminModal').classList.remove('open');
+});
+$('adminClear').addEventListener('click', () => {
+  if (!confirm('هتمسح كل الحجوزات نهائيًا. متأكد؟')) return;
+  save([]);
+  renderSlots(); renderMine(); openAdmin();
+  toast('تم مسح كل الحجوزات');
+});
+
+function openAdmin() {
+  const all = load().slice().sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start);
+  const todayIso = iso(new Date());
+  const totalRev = all.reduce((s, b) => s + (b.total || 0), 0);
+  const todayCount = all.filter(b => b.date === todayIso).length;
+
+  $('adminStats').innerHTML =
+    '<div class="admin-stat"><b>' + all.length + '</b><span>إجمالي الحجوزات</span></div>' +
+    '<div class="admin-stat"><b>' + todayCount + '</b><span>حجوزات النهارده</span></div>' +
+    '<div class="admin-stat"><b>' + totalRev + '</b><span>إجمالي المبالغ</span></div>';
+
+  const list = $('adminList');
+  if (!all.length) { list.innerHTML = '<div class="empty">مفيش حجوزات</div>'; }
+  else {
+    list.innerHTML = '';
+    all.forEach(b => {
+      const el = document.createElement('div');
+      el.className = 'admin-item';
+      el.innerHTML =
+        '<div>' +
+          '<b>' + formatDate(b.date) + '</b> • ' + fmt(b.start) + ' - ' + fmt(b.end) + '<br>' +
+          '<small>' + esc(b.name) + ' • ' + esc(b.phone) +
+            (b.ref ? ' • <span dir="ltr">' + esc(b.ref) + '</span>' : '') +
+            ' • ' + (b.total || 0) + ' ج</small>' +
+        '</div>';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'حذف';
+      btn.addEventListener('click', () => {
+        save(load().filter(x => x.id !== b.id));
+        renderSlots(); renderMine(); openAdmin();
+        toast('تم حذف الحجز');
+      });
+      el.appendChild(btn);
+      list.appendChild(el);
+    });
+  }
+  $('adminModal').classList.add('open');
+}
+
+/* ===== التشغيل ===== */
+renderDays();
+renderSlots();
+renderMine();
+updateSticky();
+</script>
+</body>
+</html>
